@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TempleAccess | Campus Accessibility</title>
+    <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<header class="site-header">
+    <div class="header-inner">
+        <a class="brand" href="/" aria-label="TempleAccess home">
+            <span class="brand-mark" aria-hidden="true">T</span>
+            <span>Temple<span class="brand-accent">Access</span></span>
+        </a>
+        <span class="header-note">Campus accessibility, together.</span>
+    </div>
+</header>
+
+<main class="page">
+    <section class="intro">
+        <p class="eyebrow">TEMPLE UNIVERSITY</p>
+        <h1>Make campus more accessible.</h1>
+        <p class="intro-copy">
+            Report physical accessibility problems, check current conditions,
+            and help other students know whether an issue is still active.
+        </p>
+        <a class="primary-link" href="#report-form">Report an issue <span aria-hidden="true">→</span></a>
+    </section>
+
+    <section class="content-grid">
+        <section class="panel report-panel" id="report-form" aria-labelledby="form-heading">
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">CONTRIBUTE</p>
+                    <h2 id="form-heading">Report a problem</h2>
+                </div>
+            </div>
+
+            <form id="new-report-form">
+                <label for="location">Campus location</label>
+                <input id="location" name="location" type="text"
+                       placeholder="e.g. SERC, east entrance" required maxlength="120">
+
+                <label for="category">Problem type</label>
+                <select id="category" name="category" required>
+                    <option value="">Select a problem type</option>
+                    <option>Elevator</option>
+                    <option>Ramp or curb cut</option>
+                    <option>Automatic door</option>
+                    <option>Blocked accessible route</option>
+                    <option>Accessible restroom</option>
+                    <option>Other</option>
+                </select>
+
+                <label for="description">What is happening?</label>
+                <textarea id="description" name="description" rows="4"
+                          placeholder="Describe the barrier and where students will find it."
+                          required maxlength="600"></textarea>
+
+                <button class="button button-primary" type="submit">Submit report</button>
+                <p id="form-message" class="form-message" role="status" aria-live="polite"></p>
+            </form>
+        </section>
+
+        <section class="reports-section" aria-labelledby="reports-heading">
+            <div class="reports-title-row">
+                <div>
+                    <p class="eyebrow">CAMPUS UPDATES</p>
+                    <h2 id="reports-heading">Current reports</h2>
+                </div>
+                <button id="refresh-button" class="button button-light" type="button">Refresh</button>
+            </div>
+
+            <div class="filter-row">
+                <label class="visually-hidden" for="status-filter">Filter reports</label>
+                <select id="status-filter">
+                    <option value="ALL">All reports</option>
+                    <option value="ACTIVE">Active issues</option>
+                    <option value="RESOLVED">Resolved issues</option>
+                </select>
+                <span id="report-count" class="report-count"></span>
+            </div>
+
+            <div id="reports-list" class="reports-list" aria-live="polite">
+                <p class="empty-state">Loading campus reports…</p>
+            </div>
+        </section>
+    </section>
+
+    <section class="notice">
+        <strong>Important:</strong> TempleAccess is a student proof of concept, not an
+        official emergency or facilities-reporting service. For urgent access or safety
+        concerns, contact Temple University through its established channels.
+    </section>
+</main>
+
+<footer class="site-footer">
+    <p>TempleAccess · Student proof of concept</p>
+</footer>
+<script src="/app.js"></script>
+</body>
+</html>
