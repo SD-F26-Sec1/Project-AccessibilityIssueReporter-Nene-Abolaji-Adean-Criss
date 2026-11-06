@@ -1,9 +1,40 @@
 <!doctype html>
-<html>
+<html lang="en">
   <head>
-    <title>This is the title of the webpage!</title>
+    <meta charset="UTF-8">
+    <title>Temple Accessibility</title>
   </head>
   <body>
-    <p>This is an example paragraph. Anything in the <strong>body</strong> tag will appear on the page, just like this <strong>p</strong> tag and its contents.</p>
+    <h1>Temple Accessibility Data</h1>
+
+    <button onclick="loadCSV('TU_Accessible_Entrances.csv')">
+      View accessible entrances
+    </button>
+
+    <button onclick="loadCSV('TU Handicap Parking.csv')">
+      View accessible parking
+    </button>
+
+    <pre id="results">Choose a dataset above.</pre>
+
+    <script>
+      async function loadCSV(filename) {
+        const results = document.getElementById("results");
+        results.textContent = "Loading...";
+
+        try {
+          const response = await fetch("./" + filename);
+
+          if (!response.ok) {
+            throw new Error("File could not be loaded.");
+          }
+
+          const csv = await response.text();
+          results.textContent = csv;
+        } catch (error) {
+          results.textContent = "Unable to load " + filename;
+        }
+      }
+    </script>
   </body>
 </html>
