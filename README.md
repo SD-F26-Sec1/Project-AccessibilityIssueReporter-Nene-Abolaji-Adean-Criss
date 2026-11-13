@@ -5,9 +5,10 @@ A website for reporting temporary physical accessibility problems on Temple Univ
 
 ## Installation
 Install the following:
-- Node.js
-- npm
-- Git
+- Java
+- Springboot
+- javascript
+- css
 
 Clone the repository:
 ```
