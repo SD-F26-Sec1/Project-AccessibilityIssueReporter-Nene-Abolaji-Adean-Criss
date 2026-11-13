@@ -1,6 +1,6 @@
 package main.templeaccess.controller;
 
-import edu.temple.templeaccess.model.AccessibilityReport;
+import main.templeaccess.model.AccessibilityReport;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.server.ResponseStatusException;
