@@ -3,6 +3,7 @@ const reportForm = document.getElementById("new-report-form");
 const formMessage = document.getElementById("form-message");
 const statusFilter = document.getElementById("status-filter");
 const reportCount = document.getElementById("report-count");
+const searchInput = document.getElementById("search-input");
 
 let reports = [];
 
@@ -21,8 +22,10 @@ async function loadReports() {
 
 function renderReports() {
     const selectedStatus = statusFilter.value;
+    const searchText = searchInput.value.trim().toLowerCase();
     const visibleReports = reports.filter(report =>
-        selectedStatus === "ALL" || report.status === selectedStatus
+        (selectedStatus === "ALL" || report.status === selectedStatus) &&
+        String(report.location).toLowerCase().includes(searchText)
     );
 
     reportCount.textContent = `${visibleReports.length} shown`;
@@ -141,6 +144,7 @@ reportsList.addEventListener("click", async event => {
 });
 
 statusFilter.addEventListener("change", renderReports);
+searchInput.addEventListener("input", renderReports);
 document.getElementById("refresh-button").addEventListener("click", loadReports);
 
 loadReports();
