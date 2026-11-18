@@ -59,6 +59,10 @@ function renderReports() {
                 </div>
                 <div class="card-actions">
                     <button class="button button-outline" type="button"
+                            data-action="details" data-id="${report.id}">
+                        View Details
+                    </button>
+                    <button class="button button-outline" type="button"
                             data-action="active" data-id="${report.id}">
                         Still active
                     </button>
@@ -125,6 +129,30 @@ reportForm.addEventListener("submit", async event => {
 reportsList.addEventListener("click", async event => {
     const button = event.target.closest("button[data-action]");
     if (!button) return;
+    if (button.dataset.action === "details") {
+        const report = reports.find(r => String(r.id) === button.dataset.id);
+
+        if (!report) {
+            alert("Report not found.");
+            return;
+        }
+
+        const detailsContent = document.getElementById("details-content");
+        const detailsDialog = document.getElementById("report-details-dialog");
+
+        detailsContent.innerHTML = `
+    <p><strong>Location:</strong> ${escapeHtml(report.location)}</p>
+    <p><strong>Problem:</strong> ${escapeHtml(report.category)}</p>
+    <p><strong>Description:</strong> ${escapeHtml(report.description)}</p>
+    <p><strong>Status:</strong> ${escapeHtml(report.status)}</p>
+    <p><strong>Reported:</strong> ${escapeHtml(report.createdAt ? new Date(report.createdAt).toLocaleString() : "Date unavailable")}</p>
+    <p><strong>Active confirmations:</strong> ${escapeHtml(report.activeConfirmations)}</p>
+    <p><strong>Resolved confirmations:</strong> ${escapeHtml(report.resolvedConfirmations)}</p>
+`;
+
+        detailsDialog.showModal();
+        return;
+    }
 
     const reportId = button.dataset.id;
     const action = button.dataset.action;
@@ -148,3 +176,6 @@ searchInput.addEventListener("input", renderReports);
 document.getElementById("refresh-button").addEventListener("click", loadReports);
 
 loadReports();
+document.getElementById("close-details").addEventListener("click", () => {
+    document.getElementById("report-details-dialog").close();
+});
