@@ -39,6 +39,20 @@
 
             <form id="new-report-form">
                 <label for="location">Campus location</label>
+                <input
+                 id="location"
+                name="location"
+                type="text"
+                list="campus-location-options"
+                aria-describedby="location-help"
+                placeholder="Search a building or parking lot"
+                required
+                maxlength="120"
+                autocomplete="off"
+> 
+    Choose a suggestion or type a more specific location, such as an entrance or floor.
+</span>
+                <label for="location">Campus location</label>
                 <input id="location" name="location" type="text"
                        placeholder="e.g. SERC, east entrance" required maxlength="120">
 

@@ -7,6 +7,7 @@ const searchInput = document.getElementById("search-input");
 const detailsPopup = document.getElementById("report-details-popup");
 const detailsContent = document.getElementById("report-details-content");
 const closeDetailsPopup = document.getElementById("close-details-popup");
+const locationSuggestions = document.getElementById("campus-location-options");
 let reports = [
     {
         id: 1,
@@ -21,6 +22,101 @@ let reports = [
 ];
 
 async function loadReports() {
+    function parseCSV(text) {
+    const rows = [];
+    let row = [];
+    let field = "";
+    let inQuotes = false;
+
+    for (let i = 0; i < text.length; i++) {
+        const char = text[i];
+        const next = text[i + 1];
+
+        if (char === '"' && inQuotes && next === '"') {
+            field += '"';
+            i++;
+        } else if (char === '"') {
+            inQuotes = !inQuotes;
+        } else if (char === "," && !inQuotes) {
+            row.push(field);
+            field = "";
+        } else if ((char === "\n" || char === "\r") && !inQuotes) {
+            if (char === "\r" && next === "\n") i++;
+            row.push(field);
+            rows.push(row);
+            row = [];
+            field = "";
+        } else {
+            field += char;
+        }
+    }
+
+    if (field || row.length) {
+        row.push(field);
+        rows.push(row);
+    }
+
+    const headers = (rows.shift() || []).map(value =>
+        value.trim().replace(/^\uFEFF/, "")
+    );
+
+    return rows
+        .filter(values => values.some(value => value.trim()))
+        .map(values =>
+            Object.fromEntries(
+                headers.map((header, index) => [
+                    header,
+                    (values[index] || "").trim()
+                ])
+            )
+        );
+}
+
+async function loadLocationSuggestions() {
+    const sources = [
+        {
+            file: "./TU_Accessible_Entrances.csv",
+            column: "Building Name"
+        },
+        {
+            file: "./TU Handicap Parking.csv",
+            column: "Lot/Building Name"
+        }
+    ];
+
+    const names = new Set();
+
+    for (const source of sources) {
+        try {
+            const response = await fetch(source.file);
+            if (!response.ok) throw new Error(`Could not load ${source.file}`);
+
+            const records = parseCSV(await response.text());
+
+            for (const record of records) {
+                const name = record[source.column]?.trim();
+
+                if (
+                    name &&
+                    name.toLowerCase() !== "ramp" &&
+                    name.toLowerCase() !== "not managed by temple"
+                ) {
+                    names.add(name);
+                }
+            }
+        } catch (error) {
+            console.warn(error.message);
+        }
+    }
+
+    locationSuggestions.replaceChildren();
+
+    [...names].sort((a, b) => a.localeCompare(b)).forEach(name => {
+        const option = document.createElement("option");
+        option.value = name;
+        locationSuggestions.append(option);
+    });
+}
     reportsList.innerHTML = '<p class="empty-state">Loading campus reports…</p>';
 
     try {
@@ -28,6 +124,7 @@ async function loadReports() {
         if (!response.ok) throw new Error("Could not load reports.");
         reports = await response.json();
         renderReports();
+        loadLocationSuggestions();
     } catch (error) {
         reportsList.innerHTML = '<p class="empty-state">Unable to load reports. Check that the server is running, then refresh.</p>';
     }
