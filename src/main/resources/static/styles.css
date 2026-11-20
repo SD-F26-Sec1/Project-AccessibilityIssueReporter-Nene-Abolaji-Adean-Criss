@@ -132,6 +132,12 @@ textarea { resize: vertical; }
     font-weight: 700;
     cursor: pointer;
 }
+    .field-help {
+    margin-top: -4px;
+    color: var(--muted);
+    font-size: 0.8rem;
+}
+
 .button:focus-visible, a:focus-visible {
     outline: 3px solid #e7a1ae;
     outline-offset: 3px;
