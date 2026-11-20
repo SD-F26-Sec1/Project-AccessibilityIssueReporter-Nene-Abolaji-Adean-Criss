@@ -82,6 +82,11 @@
                 <span id="report-count" class="report-count"></span>
                  <label class="visually-hidden" for="search-input">Search by location</label>
                 <input id="search-input" type="search" placeholder="Search by location" style="max-width: 220px; padding: 8px 10px;">
+                                <label class="visually-hidden" for="sort-order">Sort reports</label>
+                <select id="sort-order" style="max-width: 160px; padding: 8px 10px;">
+                    <option value="NEWEST">Newest first</option>
+                    <option value="OLDEST">Oldest first</option>
+                </select>
             </div>
 
             <div id="reports-list" class="reports-list" aria-live="polite">
