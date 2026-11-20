@@ -4,6 +4,7 @@ const formMessage = document.getElementById("form-message");
 const statusFilter = document.getElementById("status-filter");
 const reportCount = document.getElementById("report-count");
 const searchInput = document.getElementById("search-input");
+const sortOrder = document.getElementById("sort-order");
 
 let reports = [];
 
@@ -26,7 +27,9 @@ function renderReports() {
     const visibleReports = reports.filter(report =>
         (selectedStatus === "ALL" || report.status === selectedStatus) &&
         String(report.location).toLowerCase().includes(searchText)
+                                          
     );
+        if (sortOrder.value === "NEWEST") visibleReports.reverse();
 
     reportCount.textContent = `${visibleReports.length} shown`;
     if (visibleReports.length === 0) {
@@ -145,6 +148,7 @@ reportsList.addEventListener("click", async event => {
 
 statusFilter.addEventListener("change", renderReports);
 searchInput.addEventListener("input", renderReports);
+sortOrder.addEventListener("change", renderReports);
 document.getElementById("refresh-button").addEventListener("click", loadReports);
 
 loadReports();
