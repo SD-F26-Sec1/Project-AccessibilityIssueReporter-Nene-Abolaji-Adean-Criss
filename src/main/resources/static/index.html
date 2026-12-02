@@ -4,12 +4,12 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>TempleAccess | Campus Accessibility</title>
-    <link rel="stylesheet" href="/styles.css">
+    <link rel="stylesheet" href="./styles.css">
 </head>
 <body>
 <header class="site-header">
     <div class="header-inner">
-        <a class="brand" href="/" aria-label="TempleAccess home">
+        <a class="brand" href="./" aria-label="TempleAccess home">
             <span class="brand-mark" aria-hidden="true">T</span>
             <span>Temple<span class="brand-accent">Access</span></span>
         </a>
@@ -25,11 +25,15 @@
             Report physical accessibility problems, check current conditions,
             and help other students know whether an issue is still active.
         </p>
-        <a class="primary-link" href="#report-form">Report an issue <span aria-hidden="true">→</span></a>
+        <a class="primary-link" href="#report-form">
+            Report an issue <span aria-hidden="true">→</span>
+        </a>
     </section>
 
     <section class="content-grid">
-        <section class="panel report-panel" id="report-form" aria-labelledby="form-heading">
+        <section class="panel report-panel"
+                 id="report-form"
+                 aria-labelledby="form-heading">
             <div class="section-heading">
                 <div>
                     <p class="eyebrow">CONTRIBUTE</p>
@@ -39,22 +43,12 @@
 
             <form id="new-report-form">
                 <label for="location">Campus location</label>
-                <input
-                 id="location"
-                name="location"
-                type="text"
-                list="campus-location-options"
-                aria-describedby="location-help"
-                placeholder="Search a building or parking lot"
-                required
-                maxlength="120"
-                autocomplete="off"
-> 
-    Choose a suggestion or type a more specific location, such as an entrance or floor.
-</span>
-                <label for="location">Campus location</label>
-                <input id="location" name="location" type="text"
-                       placeholder="e.g. SERC, east entrance" required maxlength="120">
+                <input id="location"
+                       name="location"
+                       type="text"
+                       placeholder="e.g. SERC, east entrance"
+                       required
+                       maxlength="120">
 
                 <label for="category">Problem type</label>
                 <select id="category" name="category" required>
@@ -68,12 +62,21 @@
                 </select>
 
                 <label for="description">What is happening?</label>
-                <textarea id="description" name="description" rows="4"
+                <textarea id="description"
+                          name="description"
+                          rows="4"
                           placeholder="Describe the barrier and where students will find it."
-                          required maxlength="600"></textarea>
+                          required
+                          maxlength="600"></textarea>
 
-                <button class="button button-primary" type="submit">Submit report</button>
-                <p id="form-message" class="form-message" role="status" aria-live="polite"></p>
+                <button class="button button-primary" type="submit">
+                    Submit report
+                </button>
+
+                <p id="form-message"
+                   class="form-message"
+                   role="status"
+                   aria-live="polite"></p>
             </form>
         </section>
 
@@ -83,46 +86,73 @@
                     <p class="eyebrow">CAMPUS UPDATES</p>
                     <h2 id="reports-heading">Current reports</h2>
                 </div>
-                <button id="refresh-button" class="button button-light" type="button">Refresh</button>
+
+                <button id="refresh-button"
+                        class="button button-light"
+                        type="button">
+                    Refresh
+                </button>
             </div>
 
             <div class="filter-row">
-                <label class="visually-hidden" for="status-filter">Filter reports</label>
+                <label class="visually-hidden" for="status-filter">
+                    Filter reports
+                </label>
+
                 <select id="status-filter">
                     <option value="ALL">All reports</option>
                     <option value="ACTIVE">Active issues</option>
                     <option value="RESOLVED">Resolved issues</option>
                 </select>
+
                 <span id="report-count" class="report-count"></span>
-                 <label class="visually-hidden" for="search-input">Search by location</label>
-                <input id="search-input" type="search" placeholder="Search by location" style="max-width: 220px; padding: 8px 10px;">
+
+                <label class="visually-hidden" for="search-input">
+                    Search by location
+                </label>
+
+                <input id="search-input"
+                       type="search"
+                       placeholder="Search by location"
+                       style="max-width: 220px; padding: 8px 10px;">
             </div>
 
-            <div id="reports-list" class="reports-list" aria-live="polite">
+            <div id="reports-list"
+                 class="reports-list"
+                 aria-live="polite">
                 <p class="empty-state">Loading campus reports…</p>
             </div>
         </section>
     </section>
 
     <section class="notice">
-        <strong>Important:</strong> TempleAccess is a student proof of concept, not an
-        official emergency or facilities-reporting service. For urgent access or safety
-        concerns, contact Temple University through its established channels.
+       
+
+        <strong>Important:</strong>
+        TempleAccess is a student proof of concept, not an official emergency
+        or facilities-reporting service. For urgent access or safety concerns,
+        contact Temple University through its established channels.
     </section>
 </main>
 
 <footer class="site-footer">
     <p>TempleAccess · Student proof of concept</p>
 </footer>
-<dialog id="report-details-popup" class="report-details-popup">
+
+<dialog id="report-details-popup"
+        class="report-details-popup"
+        aria-labelledby="details-heading">
     <div class="popup-content">
-        <button type="button" id="close-details-popup"
-                class="popup-close" aria-label="Close popup">×</button>
-        <h2>Report Details</h2>
+        <button type="button"
+                id="close-details-popup"
+                class="popup-close"
+                aria-label="Close popup">×</button>
+
+        <h2 id="details-heading">Report Details</h2>
         <div id="report-details-content"></div>
     </div>
 </dialog>
 
-<script src="/app.js"></script>
+<script src="./app.js"></script>
 </body>
 </html>
