@@ -3,6 +3,16 @@
 ## Project Description
 A website for reporting temporary physical accessibility problems on Temple University's campus, such as broken elevators or blocked ramps. Users pick a building, choose an issue, and submit a report. Other users can confirm or resolve existing reports.
 
+## Live Website
+
+[Access TempleAccess](https://templeaccess.netlify.app/)
+
+The website is hosted on Netlify and can be accessed
+on desktop and mobile devices without local installation.
+
+Note: Reports are stored in each browser and are not
+currently shared across devices.
+
 ## Installation
 Install the following:
 - Java
